@@ -114,7 +114,7 @@ public class userDataController {
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody AuthRequest request) {
         // getUserByEmail returns Optional<userDataModel>
-        Optional<userDataModel> userOpt = userService.getUserByEmail(request.getemail()); // ✅ getEmail() not getemail()
+        Optional<userDataModel> userOpt = userService.getUserByEmail(request.getEmail()); // ✅ getEmail() not getemail()
 
         // Check if user exists
         if (userOpt.isEmpty()) {

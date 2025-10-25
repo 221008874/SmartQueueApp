@@ -133,4 +133,11 @@ public class UserService {
         // user.setCustomerNumber(null);
         return userRepository.save(user);
     }
+
+    // In UserService.java
+    public List<userDataModel> getQueueByService(String serviceType) {
+        return userRepository.findByServiceType(serviceType).stream()
+                .filter(user -> "ACTIVE".equals(user.getTicketStatus()))
+                .toList();
+    }
 }
