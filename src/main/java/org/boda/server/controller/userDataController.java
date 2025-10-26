@@ -150,4 +150,17 @@ public class userDataController {
         userDataModel user = userService.cancelTicket(email);
         return ResponseEntity.ok(user);
     }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<userDataModel>> searchUsers(@RequestParam String q) {
+        try {
+            List<userDataModel> results = userService.searchUsers(q);
+            return ResponseEntity.ok(results);
+        } catch (Exception e) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+
+
 }

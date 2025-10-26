@@ -8,6 +8,16 @@ public class EmployeeRegistrationRequest {
     private Role role; // ADMIN or TELLER
     private String serviceType;
     // getters/setters
+    // ✅ Add constructors, getters, and setters
+    public EmployeeRegistrationRequest() {}
+
+    public EmployeeRegistrationRequest(String name, String email, String password, Role role, String serviceType) {
+        this.name = name;
+        this.email = email;
+        this.password = password;
+        this.role = role;
+        this.serviceType = serviceType;
+    }
 
     public String getName() {
         return name;

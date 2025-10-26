@@ -140,4 +140,7 @@ public class UserService {
                 .filter(user -> "ACTIVE".equals(user.getTicketStatus()))
                 .toList();
     }
+    public List<userDataModel> searchUsers(String query) {
+        return userRepository.searchUsers(query);
+    }
 }
