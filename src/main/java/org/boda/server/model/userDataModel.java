@@ -16,6 +16,20 @@ public class userDataModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+
+    @Column(nullable = true)
+    private LocalDateTime serviceCompletedAt;
+
+    @Column(nullable = true)
+    private LocalDateTime serviceCancelledAt;
+
+    @Column(nullable = false)
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    @Column(nullable = false)
+    private LocalDateTime updatedAt = LocalDateTime.now();
+
+
     @NotBlank(message = "Name is required")
     @Column(nullable = false)
     private String name;
@@ -39,7 +53,7 @@ public class userDataModel {
 
     // ✅ customerNumber is NOT required at registration — assigned later
     @Column(unique = true, nullable = true) // Can be null initially
-    private Integer customerNumber;
+    private String customerNumber;
 
 
     private String resetPasswordToken; // Token for reset
@@ -51,7 +65,7 @@ public class userDataModel {
     public userDataModel() {}
 
     // Constructor for registration (without customerNumber)
-    public userDataModel(String name, String email, String password, String serviceType, String phoneNumber,Integer customerNumber) {
+    public userDataModel(String name, String email, String password, String serviceType, String phoneNumber,String customerNumber) {
         this.name = name;
         this.email = email;
         this.password = password;
@@ -79,8 +93,8 @@ public class userDataModel {
     public String getPhoneNumber() { return phoneNumber; }
     public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
 
-    public Integer getCustomerNumber() { return customerNumber; }
-    public void setCustomerNumber(Integer customerNumber) { this.customerNumber = customerNumber; }
+    public String getCustomerNumber() { return customerNumber; }
+    public void setCustomerNumber(String customerNumber) { this.customerNumber = customerNumber; }
 
     public String getResetPasswordToken() {
         return resetPasswordToken;
@@ -98,7 +112,19 @@ public class userDataModel {
         this.resetPasswordExpiresAt = resetPasswordExpiresAt;
     }
 
-    @Override
+    public LocalDateTime getServiceCompletedAt() { return serviceCompletedAt; }
+    public void setServiceCompletedAt(LocalDateTime serviceCompletedAt) { this.serviceCompletedAt = serviceCompletedAt; }
+
+    public LocalDateTime getServiceCancelledAt() { return serviceCancelledAt; }
+    public void setServiceCancelledAt(LocalDateTime serviceCancelledAt) { this.serviceCancelledAt = serviceCancelledAt; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt;}
+
+        @Override
     public String toString() {
         return "User{" +
                 "id=" + id +

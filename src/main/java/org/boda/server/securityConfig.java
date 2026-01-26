@@ -27,7 +27,8 @@ public class securityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
                 .authorizeHttpRequests(authz -> authz
                         .requestMatchers("/api/users/register").permitAll()
-                        .requestMatchers("/api/**").permitAll()           // ✅ API
+                        .requestMatchers("/api/**").permitAll()// ✅ API
+                        .requestMatchers("/api/users/feedback/submit").permitAll() // <--- ADD THIS LINE
                         .requestMatchers("/h2-console/**").permitAll()     // ✅ H2 Console
                         .requestMatchers("/actuator/shutdown").permitAll() // ✅ Shutdown
                         .requestMatchers("/actuator/**").authenticated()   // Other actuator endpoints need auth
